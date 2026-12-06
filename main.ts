@@ -23,6 +23,10 @@ const LINE =
 
 // A call is a number first, then the reason: the colon is the hinge
 // between them. Refuse a line that is only a number, or only a story.
+// The number must lead the line, and the reason must follow the hinge.
+if (!LINE.startsWith("$") || !LINE.includes(":")) {
+  throw new Error("entry line must lead with a price number, then a reason");
+}
 if (LINE.includes("\n") || LINE.length < 1 || LINE.length > 280) {
   throw new Error("entry line must be a single line of 1-280 characters");
 }
